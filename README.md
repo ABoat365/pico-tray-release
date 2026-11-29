@@ -71,6 +71,16 @@ A tiny Windows taskbar monitor for network speed, CPU and memory — plus bright
 两个包差这么多，是因为安装包 2.1 MB 里约 2 MB 是 Inno Setup 的安装/卸载引擎（装完
 `unins000.exe` 还要占 4.4 MB），程序本体其实只有 346 KB —— 便携版只装本体。
 
+**也可以用 scoop 装**（装的就是上面那个便携版，设置同样写注册表）：
+
+```powershell
+scoop bucket add pico-tray https://github.com/ABoat365/scoop-pico-tray
+scoop install pico-tray
+```
+
+装完在开始菜单和 PATH 里都有 `pico-tray`，升级用 `scoop update pico-tray`，卸载用
+`scoop uninstall`。不需要管理员权限；和安装版**别同时跑**。
+
 程序内置更新：右键菜单「检查更新」，或启动 15 秒后自动查一次。更新源可在设置里选
 （自动 / Gitee / GitHub）。
 
@@ -158,6 +168,17 @@ to install for every user on the machine.
 The size gap is the installer engine: of the 2.1 MB setup, about 2 MB is Inno Setup's install /
 uninstall engine (and `unins000.exe` takes another 4.4 MB once installed). The program itself is
 346 KB — which is all the portable zip contains.
+
+**Or install it with scoop** (it pulls the same portable build; settings still go to the registry):
+
+```powershell
+scoop bucket add pico-tray https://github.com/ABoat365/scoop-pico-tray
+scoop install pico-tray
+```
+
+That gives you a `pico-tray` command on PATH and a Start Menu entry; `scoop update pico-tray`
+upgrades, `scoop uninstall` removes. No admin rights involved — and don't run it alongside the
+installed build.
 
 Built-in updater: "Check for updates" in the tray menu, or automatically 15 seconds after
 startup. The update source (Auto / Gitee / GitHub) is selectable in Settings.
