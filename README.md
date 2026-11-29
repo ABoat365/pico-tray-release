@@ -34,16 +34,20 @@ A tiny Windows taskbar monitor for network speed, CPU and memory — plus bright
 - **磁盘禁用 / 启用**：平时不用的机械盘一键禁用 —— 盘立刻停转，并从资源管理器、磁盘管理和
   任务管理器里彻底消失，不再被后台程序唤醒；要用时一键启用，自己起转、盘符和分区都回来
   （切换盘的状态要管理员权限，每次弹一次 UAC；卸载本程序时会自动把禁用过的盘放回）
-- **左键单击可自选面板**：默认打开亮度，也可改成端口→进程或磁盘禁用/启用
+- **左键完全可配**：打开亮度 / 端口→进程 / 磁盘禁用启用 / 任务管理器 / 指定的任意程序 / 什么都不做，
+  触发方式可选单击或双击（读数贴着托盘、旁边就是别的图标时，双击能少误开）
 - **可隐藏托盘图标**：设置里勾上后通知区不再有图标；任务栏读数左键照样开面板、右键照样弹菜单
-- **19 种语言**：简中 / 繁中 / English / 日本語 / 한국어 / Deutsch / Français / Español / Português / Русский /
-  Italiano / हिन्दी / Bahasa Indonesia / Polski / Nederlands / Türkçe / বাংলা / ไทย / Tiếng Việt
+- **字体、字号、颜色都能改**：字体从系统已装字体里挑，字号 6~16 磅，文字颜色可跟随任务栏或自己指定
+- **24 种语言**：简中 / 繁中 / English / 日本語 / 한국어 / Deutsch / Français / Español / Português / Русский /
+  Italiano / हिन्दी / Bahasa Indonesia / Bahasa Melayu / Polski / Nederlands / Türkçe / বাংলা / ไทย /
+  Čeština / Magyar / Svenska / Українська / Tiếng Việt；读数里的 `内存` 默认在非中日韩语言下写成 `RAM`，
+  设置里可以改回本地文字的写法
 - 只有文字、没有背景块；深浅色自动切黑字 / 白字；支持副屏和竖向任务栏
 
 | | |
 |---|---|
 | 系统 | Windows 10 1809+ / Windows 11，64 位 |
-| 体积 | exe 277 KB，安装包 2.1 MB |
+| 体积 | exe 346 KB，安装包 2.1 MB，便携版 zip 137 KB |
 | 占用 | 私有提交 7.7 MB（任务管理器「内存」列显示 5.1 MB），空闲 CPU 约 0.1% |
 | 依赖 | 无（不依赖 VC 运行时 / MFC / .NET） |
 | 许可 | 闭源专有，免费使用，见 [LICENSE](LICENSE) |
@@ -56,6 +60,16 @@ A tiny Windows taskbar monitor for network speed, CPU and memory — plus bright
 
 下载 `PicoTray-<版本>-setup.exe` 双击安装。默认装到 `%LocalAppData%\Programs\PicoTray`，
 **不需要管理员密码**；要给整台机器安装用 `setup.exe /ALLUSERS`。
+
+**不想安装？** 同一个 Release 里还有一个 `PicoTray-<版本>-portable.zip`（137 KB，解压即用）：
+
+- 解压后双击 `pico-tray.exe` 就能跑，不往那个目录写任何文件，删掉目录就等于卸载
+- 设置同样存在 `HKCU\Software\pico-tray`，所以**别和安装版同时跑**（两边会互相覆盖）
+- 程序里的「检查更新」下载的是安装包，点了等于转成安装版；想一直用便携版，就去 Releases 页
+  手动下新的 zip（zip 里的 `README.txt` 也写了这条）
+
+两个包差这么多，是因为安装包 2.1 MB 里约 2 MB 是 Inno Setup 的安装/卸载引擎（装完
+`unins000.exe` 还要占 4.4 MB），程序本体其实只有 346 KB —— 便携版只装本体。
 
 程序内置更新：右键菜单「检查更新」，或启动 15 秒后自动查一次。更新源可在设置里选
 （自动 / Gitee / GitHub）。
@@ -101,17 +115,22 @@ Four numbers sitting to the left of the notification area, about 170–190 px wi
   right away and disappears from Explorer, Disk Management and Task Manager, so nothing wakes it up
   again; enabling spins it back up and restores its drive letters and partitions (each toggle asks
   for administrator rights once; uninstalling the app turns any disk it disabled back on)
-- **Pick what a left click opens**: brightness by default, or port → process, or the disk panel
+- **Fully configurable left click**: brightness / port → process / disk panel / Task Manager /
+  any program you pick / nothing at all, triggered by a single or a double click
 - **Optional tray icon**: hide the notification-area icon in Settings; the taskbar readout still
   opens your panel on left click and the menu on right click
-- **19 UI languages**: Chinese (Simplified / Traditional), English, Japanese, Korean, German, French, Spanish,
-  Portuguese, Russian, Italian, Hindi, Indonesian, Polish, Dutch, Turkish, Bengali, Thai, Vietnamese
+- **Font, size and color are yours**: pick any installed font, 6–16 pt, and either let the text color
+  follow the taskbar or choose your own
+- **24 UI languages**: Chinese (Simplified / Traditional), English, Japanese, Korean, German, French,
+  Spanish, Portuguese, Russian, Italian, Hindi, Indonesian, Malay, Polish, Dutch, Turkish, Bengali,
+  Thai, Czech, Hungarian, Swedish, Ukrainian, Vietnamese. Outside CJK locales the readout shows
+  `RAM` instead of a translated word — switchable in Settings
 - Text only (no background block), auto black/white text, secondary monitors and vertical taskbars supported
 
 | | |
 |---|---|
 | OS | Windows 10 1809+ / Windows 11, x64 |
-| Size | 277 KB exe, 2.1 MB installer |
+| Size | 346 KB exe, 2.1 MB installer, 137 KB portable zip |
 | Footprint | 7.7 MB private commit (5.1 MB in Task Manager), ~0.1% idle CPU |
 | Dependencies | none (no VC runtime / MFC / .NET) |
 | License | proprietary, free to use — see [LICENSE](LICENSE) |
@@ -125,6 +144,20 @@ Four numbers sitting to the left of the notification area, about 170–190 px wi
 Download `PicoTray-<version>-setup.exe` and run it. Installs per-user to
 `%LocalAppData%\Programs\PicoTray` — **no admin password needed**. Use `setup.exe /ALLUSERS`
 to install for every user on the machine.
+
+**Don't want to install?** The same release also ships `PicoTray-<version>-portable.zip` (137 KB):
+
+- Unzip it and run `pico-tray.exe`. Nothing is written next to the exe; deleting the folder is the
+  whole uninstall
+- Settings still live in `HKCU\Software\pico-tray`, so do not run the portable and installed builds
+  at the same time — they share the same configuration
+- "Check for updates" inside the app downloads the installer, so using it turns the portable copy
+  into an installed one. To stay portable, grab the new zip from the Releases page by hand (the
+  `README.txt` inside the zip says the same)
+
+The size gap is the installer engine: of the 2.1 MB setup, about 2 MB is Inno Setup's install /
+uninstall engine (and `unins000.exe` takes another 4.4 MB once installed). The program itself is
+346 KB — which is all the portable zip contains.
 
 Built-in updater: "Check for updates" in the tray menu, or automatically 15 seconds after
 startup. The update source (Auto / Gitee / GitHub) is selectable in Settings.
