@@ -1,10 +1,10 @@
 {
-  "version": "1.4.0",
-  "url": "https://github.com/ABoat365/pico-tray-release/releases/download/v1.4.0/PicoTray-1.4.0-setup.exe|https://gitee.com/muhe/pico-tray-release/releases/download/v1.4.0/PicoTray-1.4.0-setup.exe",
-  "sha256": "afc3e0de03f4ac69e6e9da9c39e78fb7a0345dfbe131a1ca727bcb7ef62802b6",
-  "size": 2173054,
-  "notes": "设置窗口重新分组，读数可以换字体和颜色，语言多了 5 种。",
-  "portable_url": "https://github.com/ABoat365/pico-tray-release/releases/download/v1.4.0/PicoTray-1.4.0-portable.zip|https://gitee.com/muhe/pico-tray-release/releases/download/v1.4.0/PicoTray-1.4.0-portable.zip",
-  "portable_sha256": "185d4981da1a51d42aed2d745c073d770e3dbad8abcb384c90e83664315e372f",
-  "portable_size": 140612
+  "version": "1.4.1",
+  "url": "https://github.com/ABoat365/pico-tray-release/releases/download/v1.4.1/PicoTray-1.4.1-setup.exe|https://gitee.com/muhe/pico-tray-release/releases/download/v1.4.1/PicoTray-1.4.1-setup.exe",
+  "sha256": "62e486dbfff7d8cb9449799da148c720932c97dfc9cfac451f6388128b165821",
+  "size": 2173669,
+  "notes": "禁用盘的信息不会再被之后插进来的新盘顶掉。",
+  "portable_url": "https://github.com/ABoat365/pico-tray-release/releases/download/v1.4.1/PicoTray-1.4.1-portable.zip|https://gitee.com/muhe/pico-tray-release/releases/download/v1.4.1/PicoTray-1.4.1-portable.zip",
+  "portable_sha256": "1d30ffb2d7f5a403fe01858086ed5c5b4047699a5460884a41a0fab520714ddd",
+  "portable_size": 141407
 }
